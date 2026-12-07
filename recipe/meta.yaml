@@ -20,6 +20,8 @@ requirements:
   host:
     - pip
     - python {{ python_min }}
+    - uv
+    - uv-build
     - setuptools
     - requests >=2.5.0
     - pyyaml
