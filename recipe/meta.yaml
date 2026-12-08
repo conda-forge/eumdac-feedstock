@@ -15,33 +15,29 @@ build:
   entry_points:
     - eumdac = eumdac.cli:cli
   number: 0
-  script: {{ PYTHON }} -m pip install .
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   host:
     - pip
     - python {{ python_min }}
-    - uv
-    - uv-build
-    - setuptools
-    - requests >=2.5.0
-    - pyyaml
-    - urllib3 >=1.26, <2
-    - paho-mqtt
+    - uv-build >=0.9.26,<1.0.0
 
   run:
     - python >={{ python_min }}
-    - setuptools
-    - requests >=2.5.0
-    - pyyaml
-    - urllib3
-    - paho-mqtt
+    - paho-mqtt >=2.1.0
+    - pyyaml >=6.0.3
+    - requests >=2.32.5
+    - urllib3 >=2.6.3
 
 test:
   requires:
     - python {{ python_min }}
+    - pip
   imports:
     - eumdac
+  commands:
+    - pip check
 
 about:
   home: https://user.eumetsat.int/resources/user-guides/eumetsat-data-access-client-eumdac-guide
