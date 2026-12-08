@@ -19,7 +19,7 @@ build:
 requirements:
   host:
     - pip
-    - python >=3.7
+    - python {{ python_min }}
     - uv
     - uv-build
     - setuptools
@@ -29,7 +29,7 @@ requirements:
     - paho-mqtt
 
   run:
-    - python >=3.7
+    - python >={{ python_min }}
     - setuptools
     - requests >=2.5.0
     - pyyaml
@@ -37,6 +37,8 @@ requirements:
     - paho-mqtt
 
 test:
+  requires:
+    - python {{ python_min }}
   imports:
     - eumdac
 
